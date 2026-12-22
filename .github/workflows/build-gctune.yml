@@ -28,8 +28,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Set up Gradle 8.11.1
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
 
       - name: Apply isolated package identity
         working-directory: source
@@ -60,8 +62,8 @@ jobs:
       - name: Build debug APK
         working-directory: source
         run: |
-          chmod +x ./gradlew
-          ./gradlew --no-daemon clean :app:assembleDebug
+          gradle --version
+          gradle --no-daemon clean :app:assembleDebug
 
       - name: Verify APK
         working-directory: source
